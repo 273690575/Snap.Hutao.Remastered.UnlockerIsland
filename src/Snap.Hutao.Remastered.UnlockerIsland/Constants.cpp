@@ -40,6 +40,11 @@ const char* EXPLORATION_PAGE_ID = "0";
 const wchar_t* BEYOND_TEXT_COLOR_ORIGINAL = L"#FFFFFF99";
 const wchar_t* BEYOND_TEXT_COLOR_GREEN = L"#00FF00FF";
 
+
+const DWORD InputHotSwitchOffset = 0x127E9180;
+const DWORD InputHotSwitchOffsetOversea = 0x12808200;
+
+
 //REL
 std::string GetFrameCountPattern = "E8 ? ? ? ? 85 C0 7E 0E E8 ? ? ? ? 0F 57 C0 F3 0F 2A C0 EB 08";
 //REL

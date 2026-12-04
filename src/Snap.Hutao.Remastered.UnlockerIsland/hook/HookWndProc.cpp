@@ -33,10 +33,7 @@ LRESULT CALLBACK WindowSubclassProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM 
     case WM_XBUTTONUP:
     case WM_MOUSEWHEEL:
     case WM_MOUSEHWHEEL:
-        if (GamepadHotSwitch::GetInstance().IsEnabled())
-        {
-            GamepadHotSwitch::GetInstance().ProcessWindowMessage(uMsg, wParam, lParam);
-        }
+        GamepadHotSwitch::GetInstance().ProcessWindowMessage(uMsg, wParam, lParam);
         break;
 
 
@@ -47,27 +44,6 @@ LRESULT CALLBACK WindowSubclassProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM 
 	case WM_MOUSE_ACTIVATED:
 		HandleSwitchToKeyboardMouse();
 		return 0;
-
-    case WM_CLOSE:
-        Log("[HookWndProc] WM_CLOSE received, initiating graceful shutdown");
-        GamepadHotSwitch::GetInstance().Shutdown();
-        Log("[HookWndProc] GamepadHotSwitch shutdown complete, calling ExitProcess(0)");
-
-        DefSubclassProc(hWnd, uMsg, wParam, lParam);
-        ExitProcess(0);  // Force process exit
-
-        return 0;
-
-    case WM_DESTROY:
-        Log("[HookWndProc] WM_DESTROY received, forcing process termination");
-        GamepadHotSwitch::GetInstance().Shutdown();
-
-        // Force terminate current process immediately
-        Log("[HookWndProc] Calling TerminateProcess on current process");
-        TerminateProcess(GetCurrentProcess(), 0);
-        ExitProcess(0);
-
-        return 0;
     }
 
     return DefSubclassProc(hWnd, uMsg, wParam, lParam);

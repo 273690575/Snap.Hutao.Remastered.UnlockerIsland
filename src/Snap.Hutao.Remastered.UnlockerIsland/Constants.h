@@ -23,6 +23,9 @@ extern const char* EXPLORATION_PAGE_ID;
 extern const wchar_t* BEYOND_TEXT_COLOR_ORIGINAL;
 extern const wchar_t* BEYOND_TEXT_COLOR_GREEN;
 
+extern const DWORD InputHotSwitchOffset;
+extern const DWORD InputHotSwitchOffsetOversea;
+
 extern std::string GetFrameCountPattern;
 extern std::string SetFrameCountPattern;
 extern std::string SetFovPattern;
